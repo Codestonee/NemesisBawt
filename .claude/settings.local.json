@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir /s /b *.py)",
+      "Bash(python -m py_compile run_bot.py coreevents.py coreevent_bus.py corefeature_engine.py corestrategy_engine.py corerisk_manager.py coreexecution_engine.py coreportfolio.py corepersistence.py exchangeexchange_api.py exchangedata_feed.py monitoralerts.py monitorhealth_check.py dashboardserver.py utilsindicators.py utilshelpers.py)",
+      "Bash(python -m py_compile run_bot.py)",
+      "Bash(python -m py_compile core/events.py)",
+      "Bash(python -m py_compile core/event_bus.py)",
+      "Bash(python -m py_compile utils/indicators.py)",
+      "Bash(python -m py_compile utils/helpers.py)"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+# Mean Reversion Bot Configuration
+# Version 1.0
+
+exchange:
+  name: binance
+  testnet: false  # Set to true for paper trading
+  symbol: BTCUSDT
+  secondary_symbols:
+    - ETHUSDT
+    - SOLUSDT
+  market_type: spot
+  min_notional: 10
+
+strategy:
+  name: mean_reversion
+  timeframe: 5m
+  lookback_period: 200
+  entry_zscore: 2.0
+  exit_zscore: 0.3
+  rsi_period: 14
+  rsi_oversold: 30
+  rsi_overbought: 70
+  bb_period: 20
+  bb_std: 2.0
+  time_stop_bars: 30
+  confirmation_required: 3  # Out of 5
+
+regime_filter:
+  adx_period: 14
+  adx_threshold: 25
+  adx_halt_threshold: 35
+  hurst_window: 100
+  hurst_threshold: 0.5
+  hurst_halt_threshold: 0.6
+  atr_period: 14
+  atr_low_ratio: 0.8
+  atr_high_ratio: 1.5
+  atr_halt_ratio: 2.0
+  min_spread: 0.0015
+  min_depth_usd: 50000
+
+risk:
+  risk_per_trade: 0.01
+  max_daily_loss: 0.05
+  max_drawdown: 0.15
+  max_positions: 2
+  max_position_pct: 0.5
+  stop_atr_multiplier: 1.5
+  max_consecutive_losses: 5
+
+execution:
+  mode: maker_first
+  maker_timeout_sec: 30
+  max_chase_pct: 0.002
+  max_slippage_pct: 0.001
+  reconciliation_interval_sec: 300
+
+paper_trading:
+  enabled: true
+  initial_balance: 1000.0  # USDT
+  simulate_slippage: true
+  slippage_bps: 5  # 0.05%
+  simulate_partial_fills: false
+
+logging:
+  level: INFO
+  file: logs/bot.log
+  console: true
+
+dashboard:
+  enabled: true
+  host: 127.0.0.1
+  port: 8080
